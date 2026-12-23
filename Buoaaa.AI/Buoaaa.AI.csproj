@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(WindowsTarget)</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Buoaaa.Core\Buoaaa.Core.csproj" />
+    <ProjectReference Include="..\Buoaaa.Automation\Buoaaa.Automation.csproj" />
+  </ItemGroup>
+</Project>
