@@ -1,0 +1,23 @@
+BUOAAA - a free voice assistant for Windows (early version)
+
+INSTALL
+1. Open Buoaaa-Setup.exe and click Install. No administrator rights needed.
+2. The installer isn't signed, so Windows may say "Windows protected your PC".
+   Only if you trust where you got this file: click "More info", then "Run anyway".
+   If Smart App Control is on, Windows may block it completely.
+3. Say "Hey Jarvis" or press Ctrl + Space.
+
+ASK FOR ANYTHING
+Simple commands such as "open Chrome" work at once.
+For everything else, open Settings (the gear), click "Get a free key",
+make a key at Google AI Studio with your own Google account, and paste it there.
+
+GOOD TO KNOW
+- It keeps the microphone on to hear its name. You can switch that off in Settings.
+- With a key, what you say and pictures of your screen during a live talk go to Google.
+  On the free tier Google may use them to improve its products.
+  Keep private things off the screen, or switch screen sharing off in Settings.
+- It asks before risky steps, such as sending, buying or deleting.
+
+Needs 64-bit Windows 11, or Windows 10 version 2004 or later.
+Remove it in Windows Settings > Apps.
