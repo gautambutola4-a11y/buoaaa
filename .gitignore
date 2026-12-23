@@ -1,0 +1,9 @@
+bin/
+obj/
+publish/
+release/
+
+# Settings and data stay on this PC
+settings.json
+*-settings.json
+*.db

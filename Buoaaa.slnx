@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="Buoaaa.Core/Buoaaa.Core.csproj" />
+  <Project Path="Buoaaa.Data/Buoaaa.Data.csproj" />
+  <Project Path="Buoaaa.Automation/Buoaaa.Automation.csproj" />
+  <Project Path="Buoaaa.Voice/Buoaaa.Voice.csproj" />
+  <Project Path="Buoaaa.AI/Buoaaa.AI.csproj" />
+  <Project Path="Buoaaa.App/Buoaaa.App.csproj" />
+  <Project Path="Buoaaa.Tests/Buoaaa.Tests.csproj" />
+</Solution>
