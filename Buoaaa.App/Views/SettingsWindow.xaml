@@ -1,0 +1,88 @@
+<Window x:Class="Buoaaa.App.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Buoaaa settings" Width="600" Height="760" MinWidth="480" MinHeight="400" WindowStartupLocation="CenterScreen"
+        ThemeMode="Dark" Background="{StaticResource Ink}" Foreground="{StaticResource Fore}" FontFamily="{StaticResource Text}" FontSize="14" UseLayoutRounding="True">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="Show" />
+        <Style x:Key="Head" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="17" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="Margin" Value="0,24,0,6" />
+            <Setter Property="Foreground" Value="{StaticResource Fore}" />
+        </Style>
+        <Style x:Key="Note" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13" /><Setter Property="Foreground" Value="{StaticResource Soft}" /><Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="LineHeight" Value="19" /><Setter Property="Margin" Value="0,0,0,10" />
+        </Style>
+        <Style x:Key="Under" TargetType="TextBlock" BasedOn="{StaticResource Note}"><Setter Property="Margin" Value="28,0,0,8" /></Style>
+        <Style x:Key="Message" TargetType="TextBlock" BasedOn="{StaticResource Note}">
+            <Setter Property="Foreground" Value="{StaticResource Accent}" /><Setter Property="Margin" Value="0,8,0,4" />
+            <Style.Triggers><Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed" /></Trigger></Style.Triggers>
+        </Style>
+    </Window.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="30,4,30,28">
+            <TextBlock Style="{StaticResource Head}" Text="Your AI" />
+            <TextBlock Style="{StaticResource Note}" Text="Gemini has a free tier. Make a key at Google AI Studio and paste it here." />
+            <PasswordBox x:Name="GeminiKey" AutomationProperties.Name="Gemini key" />
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                <Button Content="Save key" Style="{StaticResource Primary}" Click="SaveGemini" />
+                <Button Content="Get a free key" Style="{StaticResource Plain}" Margin="8,0,0,0" Command="{Binding GetGeminiKeyCommand}" />
+            </StackPanel>
+            <TextBlock Style="{StaticResource Message}" Text="{Binding GeminiMessage}" />
+            <TextBlock Style="{StaticResource Note}" Margin="0,10,0,0" Text="Your voice, text and any pictures of the screen go to Google. On the free tier Google may use them to improve its products, so keep private things off the screen. Keys are kept in Windows Credential Manager." />
+
+            <TextBlock Style="{StaticResource Head}" Text="Live talk" />
+            <CheckBox IsChecked="{Binding Live}" Content="Talk live, like a person" />
+            <TextBlock Style="{StaticResource Under}" Text="It starts when you say the name or press the keys. You can interrupt it, and it ends after a short silence. The free daily limit is Google's; when it runs out, Buoaaa takes one request at a time." />
+            <CheckBox IsChecked="{Binding ShareScreen}" Content="Let it see my screen during a live talk" />
+            <TextBlock Style="{StaticResource Under}" Text="The blue screen symbol in the bar shows when this is on. Click the symbol to stop sharing." />
+
+            <TextBlock Style="{StaticResource Head}" Text="Voice" />
+            <RadioButton GroupName="voice" IsChecked="{Binding VoiceGemini, Mode=TwoWay}" Content="Gemini, fastest and free" />
+            <ComboBox Margin="28,4,0,8" ItemsSource="{Binding GeminiVoices}" DisplayMemberPath="Name" SelectedValuePath="Id" SelectedValue="{Binding GeminiVoice}" AutomationProperties.Name="Gemini voice" />
+            <RadioButton GroupName="voice" IsChecked="{Binding VoiceEleven, Mode=TwoWay}" IsEnabled="{Binding HasElevenKey}" Content="ElevenLabs, most lifelike" />
+            <StackPanel Margin="28,4,0,8">
+                <TextBlock Style="{StaticResource Note}" Text="The free plan gives about 250 short replies a month, for personal use. If you publish a recording with this voice, credit elevenlabs.io. When the credits run out, Buoaaa uses Gemini's or Windows' voice. The words of each reply go to ElevenLabs." />
+                <PasswordBox x:Name="ElevenKey" AutomationProperties.Name="ElevenLabs key" />
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                    <Button Content="Save ElevenLabs key" Style="{StaticResource Primary}" Click="SaveEleven" />
+                    <Button Content="Get a key" Style="{StaticResource Plain}" Margin="8,0,0,0" Command="{Binding GetElevenKeyCommand}" />
+                </StackPanel>
+                <TextBlock Style="{StaticResource Message}" Text="{Binding ElevenMessage}" />
+                <StackPanel Visibility="{Binding HasElevenKey, Converter={StaticResource Show}}">
+                    <ComboBox Margin="0,8,0,8" ItemsSource="{Binding ElevenVoices}" DisplayMemberPath="Name" SelectedValuePath="Id" SelectedValue="{Binding ElevenVoice}" AutomationProperties.Name="ElevenLabs voice" />
+                    <DockPanel>
+                        <TextBlock Text="Speed" VerticalAlignment="Center" Margin="0,0,12,0" Foreground="{StaticResource Fore}" />
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding SpeedText}" VerticalAlignment="Center" Margin="12,0,0,0" Foreground="{StaticResource Soft}" />
+                        <Slider Minimum=".7" Maximum="1.2" SmallChange=".05" LargeChange=".1" TickFrequency=".05" IsSnapToTickEnabled="True" Value="{Binding Speed, Delay=300}" AutomationProperties.Name="Speaking speed" />
+                    </DockPanel>
+                </StackPanel>
+            </StackPanel>
+            <RadioButton GroupName="voice" IsChecked="{Binding VoiceWindows, Mode=TwoWay}" Content="Windows, works without internet" />
+            <TextBlock Style="{StaticResource Under}" Text="Live talks still use Gemini's voice. Short answers to quick commands use this voice unless you choose ElevenLabs." />
+            <Button Content="Hear the voice for quick answers" Style="{StaticResource Plain}" HorizontalAlignment="Left" Margin="28,0,0,0" Command="{Binding TryVoiceCommand}" />
+
+            <TextBlock Style="{StaticResource Head}" Text="Before it acts" />
+            <RadioButton GroupName="permission" IsChecked="{Binding AllowAll, Mode=TwoWay}" Content="Allow everything I ask for" />
+            <TextBlock Style="{StaticResource Under}" Text="No Allow or Don't questions, even for sending, buying or deleting. It still never types passwords." />
+            <RadioButton GroupName="permission" IsChecked="{Binding AskRisky, Mode=TwoWay}" Content="Ask before risky steps" />
+            <TextBlock Style="{StaticResource Under}" Text="Such as send, buy, delete and install." />
+            <RadioButton GroupName="permission" IsChecked="{Binding AskAll, Mode=TwoWay}" Content="Ask before every step" />
+
+            <TextBlock Style="{StaticResource Head}" Text="Listening" />
+            <CheckBox IsChecked="{Binding AlwaysListen}" Content="Always listen for “Hey Jarvis” or “Hey Buoaaa”" />
+            <TextBlock Style="{StaticResource Under}" Text="The green light on the icon means the microphone is on. Until it hears its name, sound stays on this PC and isn't saved. After a quick answer it listens for 8 seconds more, and what it hears then goes to Google if you added a key." />
+
+            <TextBlock Style="{StaticResource Head}" Text="Behaviour" />
+            <CheckBox IsChecked="{Binding SpeakReplies}" Content="Read answers aloud" />
+            <DockPanel Margin="0,8,0,8">
+                <TextBlock Text="Call me" VerticalAlignment="Center" Margin="0,0,12,0" Foreground="{StaticResource Fore}" />
+                <TextBox Text="{Binding CallMe}" MaxLength="30" AutomationProperties.Name="Call me" />
+            </DockPanel>
+            <CheckBox IsChecked="{Binding StartWithWindows}" Content="Start with Windows" />
+
+            <TextBlock Style="{StaticResource Head}" Text="Keys" />
+            <TextBlock Style="{StaticResource Note}" Text="{Binding Keys, Mode=OneWay}" />
+        </StackPanel>
+    </ScrollViewer>
+</Window>

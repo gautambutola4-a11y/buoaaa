@@ -1,0 +1,73 @@
+<Window x:Class="Buoaaa.App.Views.BarWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="clr-namespace:Buoaaa.App.Controls"
+        Title="Buoaaa" Width="520" Height="440" WindowStyle="None" AllowsTransparency="True" Background="{x:Null}"
+        Topmost="True" ShowInTaskbar="False" ShowActivated="False" ResizeMode="NoResize" UseLayoutRounding="True"
+        FontFamily="{StaticResource Text}">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="Show" />
+        <DropShadowEffect x:Key="Shadow" BlurRadius="18" ShadowDepth="3" Direction="270" Opacity=".42" Color="Black" />
+    </Window.Resources>
+    <DockPanel x:Name="Root" LastChildFill="False">
+        <Grid x:Name="PillBox" Margin="15" HorizontalAlignment="Center">
+            <Border Background="{StaticResource Glass}" CornerRadius="30" Effect="{StaticResource Shadow}" />
+            <Border x:Name="Pill" Width="60" Height="60" CornerRadius="30" Padding="7" Background="{StaticResource Glass}"
+                    BorderBrush="{StaticResource Edge}" BorderThickness="1" MouseLeftButtonDown="PillDown">
+                <DockPanel>
+                    <Border x:Name="OrbHit" DockPanel.Dock="Left" Background="Transparent" Cursor="Hand" Focusable="True" FocusVisualStyle="{x:Null}"
+                            ToolTip="{Binding OrbTip}" AutomationProperties.Name="Talk to Buoaaa" MouseLeftButtonDown="OrbDown" KeyDown="OrbKey">
+                        <c:Orb Width="44" Height="44" Mood="{Binding Mood}" Level="{Binding Level}" Waiting="{Binding Waiting}" />
+                    </Border>
+                    <Grid x:Name="Tools" Margin="12,0,6,0" Opacity="0" Visibility="Collapsed">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding Hint}" FontSize="15" Foreground="{StaticResource Soft}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
+                                   Margin="2,0,6,1" IsHitTestVisible="False" Visibility="{Binding HintVisible, Converter={StaticResource Show}}" />
+                        <TextBox x:Name="Input" Text="{Binding Input, UpdateSourceTrigger=PropertyChanged}" IsReadOnly="{Binding InputLocked}" Background="Transparent" BorderThickness="0"
+                                 Foreground="{StaticResource Fore}" CaretBrush="{StaticResource Accent}" SelectionBrush="{StaticResource Accent}" FontSize="15"
+                                 VerticalContentAlignment="Center" Padding="0,0,0,1" MaxLength="4000" AutomationProperties.Name="Ask Buoaaa">
+                            <TextBox.InputBindings><KeyBinding Key="Enter" Command="{Binding Submit}" /></TextBox.InputBindings>
+                        </TextBox>
+                        <ToggleButton Grid.Column="1" IsChecked="{Binding ShareScreen}" Visibility="{Binding InLive, Converter={StaticResource Show}}" Content="&#xE7F4;">
+                            <ToggleButton.Style>
+                                <Style TargetType="ToggleButton" BasedOn="{StaticResource IconButton}">
+                                    <Setter Property="ToolTip" Value="Buoaaa can't see your screen. Click to share it." />
+                                    <Setter Property="AutomationProperties.Name" Value="Share my screen" />
+                                    <Style.Triggers>
+                                        <Trigger Property="IsChecked" Value="True">
+                                            <Setter Property="Foreground" Value="{StaticResource Accent}" />
+                                            <Setter Property="ToolTip" Value="Buoaaa sees your screen. Click to stop sharing." />
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ToggleButton.Style>
+                        </ToggleButton>
+                        <Button Grid.Column="2" Style="{StaticResource IconButton}" Command="{Binding OpenSettings}" ToolTip="Settings" AutomationProperties.Name="Settings">&#xE713;</Button>
+                        <Button Grid.Column="3" Style="{StaticResource IconButton}" Command="{Binding Close}" ToolTip="Close" FontSize="12" AutomationProperties.Name="Close">&#xE8BB;</Button>
+                    </Grid>
+                </DockPanel>
+            </Border>
+        </Grid>
+        <Border x:Name="CardBox" Width="490" CornerRadius="18" Background="{StaticResource Glass}" BorderBrush="{StaticResource Edge}" BorderThickness="1" Padding="18,14,18,15"
+                HorizontalAlignment="Center" Effect="{StaticResource Shadow}" Visibility="{Binding CardVisible, Converter={StaticResource Show}}">
+            <DockPanel>
+                <ItemsControl DockPanel.Dock="Bottom" ItemsSource="{Binding Actions}" HorizontalAlignment="Right">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button x:Name="Act" Content="{Binding Text}" Command="{Binding Command}" Margin="8,14,0,0" Style="{StaticResource Plain}" />
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding Primary}" Value="True"><Setter TargetName="Act" Property="Style" Value="{StaticResource Primary}" /></DataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <ScrollViewer x:Name="CardScroll" MaxHeight="230" VerticalScrollBarVisibility="Auto">
+                    <TextBlock Text="{Binding Card}" FontSize="14.5" LineHeight="21" Foreground="{StaticResource Fore}" TextWrapping="Wrap" />
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+    </DockPanel>
+</Window>
