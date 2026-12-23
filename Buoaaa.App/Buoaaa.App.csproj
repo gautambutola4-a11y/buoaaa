@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>$(WindowsTarget)</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>Buoaaa</AssemblyName>
+    <RootNamespace>Buoaaa.App</RootNamespace>
+    <AssemblyTitle>Buoaaa</AssemblyTitle>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon Condition="Exists('Resources\buoaaa.ico')">Resources\buoaaa.ico</ApplicationIcon>
+    <StartupObject>Buoaaa.App.Program</StartupObject>
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.*" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.*" />
+    <ProjectReference Include="..\Buoaaa.Core\Buoaaa.Core.csproj" />
+    <ProjectReference Include="..\Buoaaa.Data\Buoaaa.Data.csproj" />
+    <ProjectReference Include="..\Buoaaa.Automation\Buoaaa.Automation.csproj" />
+    <ProjectReference Include="..\Buoaaa.Voice\Buoaaa.Voice.csproj" />
+    <ProjectReference Include="..\Buoaaa.AI\Buoaaa.AI.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Buoaaa.Tests" />
+  </ItemGroup>
+</Project>
